@@ -1,0 +1,10 @@
+Editorial imagery downloaded locally from Pexels. These photos are made
+available under the Pexels License: https://www.pexels.com/license/
+
+Pexels photo IDs used:
+41653564, 35863932, 20440141, 19169209, 30045518, 9505814, 13327309,
+5673958, 2448952, 10482937, 17315606, 14707868, 29980468, 11844304,
+14945580, 25399489, 39915457, 35374302, 6454667
+
+Photo files are served from the local public/images directory to avoid
+runtime dependencies on an external image host.
