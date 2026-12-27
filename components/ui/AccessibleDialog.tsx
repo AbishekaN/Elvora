@@ -77,6 +77,12 @@ export default function AccessibleDialog({
       ref={dialogRef}
       aria-label={label}
       className={className}
+      onKeyDown={(event) => {
+        if (event.key === "Escape") {
+          event.preventDefault();
+          onClose();
+        }
+      }}
       onCancel={(event) => {
         event.preventDefault();
         onClose();
