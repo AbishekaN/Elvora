@@ -9,10 +9,10 @@ const footerGroups = [
   {
     title: "Explore",
     links: [
-      { label: "Women", href: "#new-arrivals" },
-      { label: "Men", href: "#new-arrivals" },
-      { label: "New arrivals", href: "#new-arrivals" },
-      { label: "Collections", href: "#collections" },
+      { label: "Women", href: "/#new-arrivals" },
+      { label: "Men", href: "/#new-arrivals" },
+      { label: "New arrivals", href: "/#new-arrivals" },
+      { label: "Collections", href: "/#collections" },
     ],
   },
   {
@@ -21,7 +21,7 @@ const footerGroups = [
       { label: "Shipping & returns", href: "mailto:hello@elvora.example" },
       { label: "Size guide", href: "mailto:hello@elvora.example" },
       { label: "Contact", href: "mailto:hello@elvora.example" },
-      { label: "Our story", href: "#our-story" },
+      { label: "Our story", href: "/#our-story" },
     ],
   },
 ];

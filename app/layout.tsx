@@ -1,5 +1,10 @@
 import type { Metadata } from "next";
 import { Cormorant_Garamond, Geist } from "next/font/google";
+import AnnouncementBar from "@/components/layout/AnnouncementBar";
+import Footer from "@/components/layout/Footer";
+import Navbar from "@/components/layout/Navbar";
+import { ShopProvider } from "@/components/layout/ShopProvider";
+import ShopPanels from "@/components/ui/ShopPanels";
 import "./globals.css";
 
 const geistSans = Geist({
@@ -24,7 +29,15 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
       lang="en"
       className={`${geistSans.variable} ${cormorantGaramond.variable} antialiased`}
     >
-      <body className="min-h-screen">{children}</body>
+      <body className="min-h-screen">
+        <ShopProvider>
+          <AnnouncementBar />
+          <Navbar />
+          {children}
+          <Footer />
+          <ShopPanels />
+        </ShopProvider>
+      </body>
     </html>
   );
 }

@@ -18,7 +18,7 @@ export default function WishlistDrawer({
   onClose,
 }: WishlistDrawerProps) {
   const wishlist = useWishlist();
-  const { setCategoryFilter, setSearchQuery } = useShop();
+  const { setSearchQuery } = useShop();
 
   return (
     <AccessibleDialog
@@ -83,15 +83,14 @@ export default function WishlistDrawer({
                 </p>
                 <div className="mt-auto flex items-center justify-between gap-3">
                   <Link
-                    href="#new-arrivals"
+                    href={`/products/${product.slug}`}
                     className="font-sans text-[9px] uppercase tracking-[0.12em] underline underline-offset-4"
                     onClick={() => {
-                      setCategoryFilter(product.category);
                       setSearchQuery("");
                       onClose();
                     }}
                   >
-                    View collection
+                    View product
                   </Link>
                   <button
                     type="button"

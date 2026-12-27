@@ -4,6 +4,7 @@ import Image from "next/image";
 import Link from "next/link";
 import { ArrowRight, Search, X } from "lucide-react";
 import { useMemo } from "react";
+import { useRouter } from "next/navigation";
 import AccessibleDialog from "@/components/ui/AccessibleDialog";
 import { products } from "@/data/products";
 import { useShop } from "@/components/layout/ShopProvider";
@@ -15,6 +16,7 @@ interface SearchOverlayProps {
 }
 
 export default function SearchOverlay({ open, onClose }: SearchOverlayProps) {
+  const router = useRouter();
   const {
     searchQuery,
     setCategoryFilter,
@@ -34,10 +36,11 @@ export default function SearchOverlay({ open, onClose }: SearchOverlayProps) {
       .slice(0, 5);
   }, [searchQuery]);
 
-  function chooseResult(category: "Women" | "Men", name: string) {
-    setCategoryFilter(category);
-    setSearchQuery(name);
+  function chooseResult(product: (typeof products)[number]) {
+    setCategoryFilter(product.category);
+    setSearchQuery("");
     onClose();
+    router.push(`/products/${product.slug}`);
   }
 
   return (
@@ -91,7 +94,7 @@ export default function SearchOverlay({ open, onClose }: SearchOverlayProps) {
             onChange={(event) => setSearchQuery(event.currentTarget.value)}
             onKeyDown={(event) => {
               if (event.key === "Enter" && results[0]) {
-                chooseResult(results[0].category, results[0].name);
+                chooseResult(results[0]);
               }
             }}
           />
@@ -129,11 +132,12 @@ export default function SearchOverlay({ open, onClose }: SearchOverlayProps) {
               {results.map((product) => (
                 <li key={product.id}>
                   <Link
-                    href="#new-arrivals"
+                    href={`/products/${product.slug}`}
                     className="flex min-h-20 items-center gap-4 py-3"
-                    onClick={() =>
-                      chooseResult(product.category, product.name)
-                    }
+                    onClick={(event) => {
+                      event.preventDefault();
+                      chooseResult(product);
+                    }}
                   >
                     <span className="relative size-14 shrink-0 overflow-hidden bg-brand-beige">
                       <Image

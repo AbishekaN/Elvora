@@ -28,7 +28,12 @@ interface ShopContextValue {
   isHydrated: boolean;
   searchQuery: string;
   wishlistIds: string[];
-  addToCart: (productId: string, size: string, color: string) => void;
+  addToCart: (
+    productId: string,
+    size: string,
+    color: string,
+    quantity?: number,
+  ) => void;
   removeFromCart: (line: CartLine) => void;
   setActivePanel: (panel: StorePanel) => void;
   setCartQuantity: (line: CartLine, quantity: number) => void;
@@ -132,7 +137,7 @@ export function ShopProvider({ children }: { children: ReactNode }) {
   }, [isHydrated, wishlistIds]);
 
   const addToCart = useCallback(
-    (productId: string, size: string, color: string) => {
+    (productId: string, size: string, color: string, quantity = 1) => {
       const product = productById.get(productId);
       if (
         !product ||
@@ -153,14 +158,25 @@ export function ShopProvider({ children }: { children: ReactNode }) {
         if (existingLine) {
           return currentLines.map((line) =>
             line === existingLine
-              ? { ...line, quantity: Math.min(line.quantity + 1, product.stock) }
+              ? {
+                  ...line,
+                  quantity: Math.min(
+                    line.quantity + Math.max(1, quantity),
+                    product.stock,
+                  ),
+                }
               : line,
           );
         }
 
         return [
           ...currentLines,
-          { productId, size, color, quantity: 1 },
+          {
+            productId,
+            size,
+            color,
+            quantity: Math.min(Math.max(1, quantity), product.stock),
+          },
         ];
       });
     },

@@ -3,6 +3,7 @@ import type { Product } from "@/types/product";
 export const products: Product[] = [
   {
     id: "wool-coat",
+    slug: "sculpted-wool-coat",
     name: "The Sculpted Wool Coat",
     price: 1890,
     category: "Women",
@@ -15,6 +16,7 @@ export const products: Product[] = [
       alt: "A closer editorial view of the wool coat",
     },
     sizes: ["XS", "S", "M", "L"],
+    unavailableSizes: ["XS"],
     colors: [
       { name: "Oat", hex: "#c7b9a6" },
       { name: "Midnight", hex: "#242424" },
@@ -22,9 +24,13 @@ export const products: Product[] = [
     description:
       "A considered cold-weather layer with a softly defined shoulder and clean, enveloping lines.",
     stock: 6,
+    reference: "EL-WC-001",
+    details: ["Relaxed tailored silhouette", "Concealed front fastening", "Front welt pockets"],
+    materials: ["Outer: 80% recycled wool, 20% recycled nylon", "Lining: 100% viscose"],
   },
   {
     id: "merino-knit",
+    slug: "everyday-merino-knit",
     name: "The Everyday Merino Knit",
     price: 890,
     category: "Women",
@@ -44,9 +50,13 @@ export const products: Product[] = [
     description:
       "A fine-gauge merino layer designed for easy dressing and thoughtful layering.",
     stock: 12,
+    reference: "EL-MK-002",
+    details: ["Fine rib trim", "Relaxed fit", "Long sleeves"],
+    materials: ["100% traceable merino wool", "Hand wash or specialist clean"],
   },
   {
     id: "wide-leg-trouser",
+    slug: "tailored-wide-leg-trouser",
     name: "The Tailored Wide-Leg Trouser",
     price: 1190,
     category: "Women",
@@ -66,9 +76,11 @@ export const products: Product[] = [
     description:
       "A fluid, high-rise trouser with a long line and just enough structure for everyday wear.",
     stock: 8,
+    reference: "EL-WT-003",
   },
   {
     id: "leather-tote",
+    slug: "everyday-leather-tote",
     name: "The Everyday Leather Tote",
     price: 1490,
     category: "Women",
@@ -88,9 +100,11 @@ export const products: Product[] = [
     description:
       "A clean-lined carryall with room for the pieces that make up your everyday.",
     stock: 5,
+    reference: "EL-LT-004",
   },
   {
     id: "wool-blazer",
+    slug: "modern-wool-blazer",
     name: "The Modern Wool Blazer",
     price: 2190,
     category: "Men",
@@ -110,9 +124,11 @@ export const products: Product[] = [
     description:
       "A softly tailored wool layer that brings quiet structure to workdays and weekends.",
     stock: 4,
+    reference: "EL-WB-005",
   },
   {
     id: "cotton-shirt",
+    slug: "relaxed-cotton-shirt",
     name: "The Relaxed Cotton Shirt",
     price: 790,
     category: "Men",
@@ -132,9 +148,11 @@ export const products: Product[] = [
     description:
       "An easy cotton staple with a considered collar and a naturally relaxed fit.",
     stock: 15,
+    reference: "EL-CS-006",
   },
   {
     id: "relaxed-trouser",
+    slug: "city-wool-trouser",
     name: "The City Wool Trouser",
     price: 1290,
     category: "Men",
@@ -154,9 +172,11 @@ export const products: Product[] = [
     description:
       "A versatile wool trouser with a relaxed leg and a precise, comfortable waist.",
     stock: 9,
+    reference: "EL-RT-007",
   },
   {
     id: "leather-belt",
+    slug: "essential-leather-belt",
     name: "The Essential Leather Belt",
     price: 590,
     category: "Men",
@@ -176,5 +196,6 @@ export const products: Product[] = [
     description:
       "A quietly finished leather essential with a simple buckle and enduring proportions.",
     stock: 18,
+    reference: "EL-LB-008",
   },
 ];

@@ -4,6 +4,7 @@ import { Heart, Menu, Search, ShoppingBag } from "lucide-react";
 import Link from "next/link";
 import { motion } from "motion/react";
 import { useEffect, useState } from "react";
+import { usePathname } from "next/navigation";
 import MobileMenu from "@/components/layout/MobileMenu";
 import { useCart } from "@/hooks/useCart";
 import { useWishlist } from "@/hooks/useWishlist";
@@ -15,13 +16,14 @@ const navigation: Array<{
   href: string;
   category?: ProductCategoryFilter;
 }> = [
-  { label: "Women", href: "#new-arrivals", category: "Women" },
-  { label: "Men", href: "#new-arrivals", category: "Men" },
-  { label: "New Arrivals", href: "#new-arrivals", category: "All" },
-  { label: "Collections", href: "#collections" },
+  { label: "Women", href: "/#new-arrivals", category: "Women" },
+  { label: "Men", href: "/#new-arrivals", category: "Men" },
+  { label: "New Arrivals", href: "/#new-arrivals", category: "All" },
+  { label: "Collections", href: "/#collections" },
 ];
 
 export default function Navbar() {
+  const pathname = usePathname();
   const [isScrolled, setIsScrolled] = useState(false);
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
   const { itemCount } = useCart();
@@ -40,13 +42,15 @@ export default function Navbar() {
     setSearchQuery("");
   }
 
-  const iconColor = isScrolled ? "text-brand-black" : "text-brand-white";
+  const isInnerPage = pathname !== "/";
+  const showSolidHeader = isScrolled || isInnerPage;
+  const iconColor = showSolidHeader ? "text-brand-black" : "text-brand-white";
 
   return (
     <>
       <motion.header
         className={`z-40 w-full border-b transition-colors duration-500 ${
-          isScrolled
+          showSolidHeader
             ? "fixed inset-x-0 top-0 border-brand-black/10 bg-brand-ivory text-brand-black"
             : "absolute inset-x-0 top-9 border-transparent bg-transparent text-brand-white"
         }`}
@@ -87,7 +91,7 @@ export default function Navbar() {
             href="/"
             aria-label="ELVORA home"
             className={`absolute left-1/2 -translate-x-1/2 font-heading text-[1.55rem] uppercase leading-none tracking-[0.2em] sm:text-[1.7rem] ${
-              isScrolled ? "text-brand-black" : "text-brand-white"
+              showSolidHeader ? "text-brand-black" : "text-brand-white"
             }`}
           >
             ELVORA

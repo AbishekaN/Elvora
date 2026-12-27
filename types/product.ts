@@ -14,15 +14,21 @@ export interface ProductImage {
 
 export interface Product {
   id: string;
+  slug: string;
   name: string;
   price: number;
   category: ProductCategory;
   image: ProductImage;
   hoverImage: ProductImage;
+  gallery?: ProductImage[];
   sizes: string[];
+  unavailableSizes?: string[];
   colors: ProductColor[];
   description: string;
   stock: number;
+  reference: string;
+  details?: string[];
+  materials?: string[];
 }
 
 export interface CartLine {
