@@ -10,9 +10,10 @@ import SizeGuide from "@/components/products/SizeGuide";
 
 interface ProductOptionsProps {
   product: Product;
+  selectedImage?: string;
 }
 
-export default function ProductOptions({ product }: ProductOptionsProps) {
+export default function ProductOptions({ product, selectedImage }: ProductOptionsProps) {
   const [selectedColor, setSelectedColor] = useState("");
   const [selectedSize, setSelectedSize] = useState("");
   const [quantity, setQuantity] = useState(1);
@@ -28,7 +29,7 @@ export default function ProductOptions({ product }: ProductOptionsProps) {
       setValidation("Please select a colour and size.");
       return;
     }
-    addToCart(product.id, selectedSize, selectedColor, quantity);
+    addToCart(product.id, selectedSize, selectedColor, quantity, selectedImage);
     setValidation("");
     setAdded(true);
     window.setTimeout(() => setAdded(false), 1800);

@@ -1,10 +1,9 @@
 import type { Metadata } from "next";
 import { Cormorant_Garamond, Geist } from "next/font/google";
-import AnnouncementBar from "@/components/layout/AnnouncementBar";
 import Footer from "@/components/layout/Footer";
-import Navbar from "@/components/layout/Navbar";
 import { ShopProvider } from "@/components/layout/ShopProvider";
 import ShopPanels from "@/components/ui/ShopPanels";
+import AppChrome from "@/components/layout/AppChrome";
 import "./globals.css";
 
 const geistSans = Geist({
@@ -19,6 +18,7 @@ const cormorantGaramond = Cormorant_Garamond({
 });
 
 export const metadata: Metadata = {
+  metadataBase: new URL(process.env.NEXT_PUBLIC_SITE_URL || "http://localhost:3000"),
   title: "ELVORA | Contemporary Fashion",
   description: "Discover timeless contemporary fashion for women and men.",
 };
@@ -31,8 +31,7 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
     >
       <body className="min-h-screen">
         <ShopProvider>
-          <AnnouncementBar />
-          <Navbar />
+          <AppChrome />
           {children}
           <Footer />
           <ShopPanels />

@@ -70,7 +70,7 @@ export default function CartDrawer({ open, onClose }: CartDrawerProps) {
               >
                 <div className="relative h-28 w-20 shrink-0 overflow-hidden bg-brand-beige">
                   <Image
-                    src={item.product.image.src}
+                    src={item.imageSrc ?? item.product.image.src}
                     alt={item.product.image.alt}
                     fill
                     sizes="80px"
@@ -145,7 +145,7 @@ export default function CartDrawer({ open, onClose }: CartDrawerProps) {
               disabled
               className="mt-5 min-h-12 w-full cursor-not-allowed bg-brand-black/50 px-5 font-sans text-[9px] uppercase tracking-[0.16em] text-brand-white"
             >
-              Checkout is not available in this demo
+              Checkout unavailable — payment provider not configured
             </button>
             <button
               type="button"

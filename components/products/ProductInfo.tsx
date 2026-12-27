@@ -6,7 +6,7 @@ import { formatPrice } from "@/lib/format-price";
 import ProductOptions from "@/components/products/ProductOptions";
 import ProductAccordion from "@/components/products/ProductAccordion";
 
-export default function ProductInfo({ product }: { product: Product }) {
+export default function ProductInfo({ product, selectedImage }: { product: Product; selectedImage?: string }) {
   const prefersReducedMotion = useReducedMotion();
 
   return (
@@ -17,7 +17,7 @@ export default function ProductInfo({ product }: { product: Product }) {
       <p className="mt-6 font-sans text-sm leading-6 text-brand-black/70">{product.description}</p>
       <p className={`mt-5 font-sans text-[10px] uppercase tracking-[0.14em] ${product.stock <= 4 ? "text-red-700" : "text-brand-black/60"}`}>{product.stock <= 4 ? `Only ${product.stock} left` : `${product.stock} in stock`}</p>
       <div className="mt-8">
-        <ProductOptions product={product} />
+        <ProductOptions product={product} selectedImage={selectedImage} />
       </div>
       <p className="mt-5 font-sans text-[9px] uppercase tracking-[0.13em] text-brand-black/45">Reference {product.reference}</p>
       <ProductAccordion product={product} />

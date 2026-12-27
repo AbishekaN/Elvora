@@ -16,10 +16,10 @@ const navigation: Array<{
   href: string;
   category?: ProductCategoryFilter;
 }> = [
-  { label: "Women", href: "/#new-arrivals", category: "Women" },
-  { label: "Men", href: "/#new-arrivals", category: "Men" },
-  { label: "New Arrivals", href: "/#new-arrivals", category: "All" },
-  { label: "Collections", href: "/#collections" },
+  { label: "Women", href: "/women" },
+  { label: "Men", href: "/men" },
+  { label: "New Arrivals", href: "/new-arrivals" },
+  { label: "Collections", href: "/collections" },
 ];
 
 export default function Navbar() {
@@ -52,7 +52,7 @@ export default function Navbar() {
         className={`z-40 w-full border-b transition-colors duration-500 ${
           showSolidHeader
             ? "fixed inset-x-0 top-0 border-brand-black/10 bg-brand-ivory text-brand-black"
-            : "absolute inset-x-0 top-9 border-transparent bg-transparent text-brand-white"
+            : "absolute inset-x-0 top-[var(--announcement-height)] border-transparent bg-transparent text-brand-white"
         }`}
         initial={false}
         animate={{ y: 0 }}
@@ -101,24 +101,18 @@ export default function Navbar() {
             <button
               type="button"
               aria-label="Search products"
-              className={`inline-flex size-9 items-center justify-center ${iconColor}`}
+              className={`inline-flex size-11 items-center justify-center transition-transform hover:-translate-y-0.5 ${iconColor}`}
               onClick={() => setActivePanel("search")}
             >
               <Search aria-hidden="true" size={18} strokeWidth={1.4} />
-              <span className="sr-only xl:not-sr-only xl:ml-2 xl:text-[10px] xl:uppercase xl:tracking-[0.12em]">
-                Search
-              </span>
             </button>
             <button
               type="button"
               aria-label={`Wishlist, ${wishlist.count} items`}
-              className={`relative inline-flex size-9 items-center justify-center ${iconColor}`}
+              className={`relative inline-flex size-11 items-center justify-center transition-transform hover:-translate-y-0.5 ${iconColor}`}
               onClick={() => setActivePanel("wishlist")}
             >
               <Heart aria-hidden="true" size={18} strokeWidth={1.4} />
-              <span className="sr-only xl:not-sr-only xl:ml-2 xl:text-[10px] xl:uppercase xl:tracking-[0.12em]">
-                Wishlist
-              </span>
               {wishlist.count > 0 ? (
                 <span className="absolute right-0 top-0 flex min-w-4 items-center justify-center rounded-full bg-brand-champagne px-1 font-sans text-[9px] leading-4 text-brand-black">
                   {wishlist.count}
@@ -128,13 +122,10 @@ export default function Navbar() {
             <button
               type="button"
               aria-label={`Shopping bag, ${itemCount} items`}
-              className={`relative inline-flex size-9 items-center justify-center ${iconColor}`}
+              className={`relative inline-flex size-11 items-center justify-center transition-transform hover:-translate-y-0.5 ${iconColor}`}
               onClick={() => setActivePanel("cart")}
             >
               <ShoppingBag aria-hidden="true" size={18} strokeWidth={1.4} />
-              <span className="sr-only xl:not-sr-only xl:ml-2 xl:text-[10px] xl:uppercase xl:tracking-[0.12em]">
-                Bag
-              </span>
               {itemCount > 0 ? (
                 <span className="absolute right-0 top-0 flex min-w-4 items-center justify-center rounded-full bg-brand-champagne px-1 font-sans text-[9px] leading-4 text-brand-black">
                   {itemCount}

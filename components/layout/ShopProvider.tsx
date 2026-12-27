@@ -33,6 +33,7 @@ interface ShopContextValue {
     size: string,
     color: string,
     quantity?: number,
+    imageSrc?: string,
   ) => void;
   removeFromCart: (line: CartLine) => void;
   setActivePanel: (panel: StorePanel) => void;
@@ -54,6 +55,7 @@ function isCartLine(value: unknown): value is CartLine {
     typeof value.productId === "string" &&
     typeof value.size === "string" &&
     typeof value.color === "string" &&
+    (value.imageSrc === undefined || typeof value.imageSrc === "string") &&
     Number.isInteger(value.quantity) &&
     Number(value.quantity) > 0
   );
@@ -137,7 +139,13 @@ export function ShopProvider({ children }: { children: ReactNode }) {
   }, [isHydrated, wishlistIds]);
 
   const addToCart = useCallback(
-    (productId: string, size: string, color: string, quantity = 1) => {
+    (
+      productId: string,
+      size: string,
+      color: string,
+      quantity = 1,
+      imageSrc?: string,
+    ) => {
       const product = productById.get(productId);
       if (
         !product ||
@@ -160,6 +168,7 @@ export function ShopProvider({ children }: { children: ReactNode }) {
             line === existingLine
               ? {
                   ...line,
+              imageSrc: imageSrc ?? line.imageSrc,
                   quantity: Math.min(
                     line.quantity + Math.max(1, quantity),
                     product.stock,
@@ -176,6 +185,7 @@ export function ShopProvider({ children }: { children: ReactNode }) {
             size,
             color,
             quantity: Math.min(Math.max(1, quantity), product.stock),
+            imageSrc,
           },
         ];
       });

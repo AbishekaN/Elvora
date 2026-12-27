@@ -9,9 +9,10 @@ import type { Product, ProductImage } from "@/types/product";
 
 interface ProductGalleryProps {
   product: Product;
+  onSelect?: (image: ProductImage) => void;
 }
 
-export default function ProductGallery({ product }: ProductGalleryProps) {
+export default function ProductGallery({ product, onSelect }: ProductGalleryProps) {
   const images: ProductImage[] = product.gallery?.length
     ? product.gallery
     : [product.image, product.hoverImage];
@@ -21,7 +22,16 @@ export default function ProductGallery({ product }: ProductGalleryProps) {
   const prefersReducedMotion = useReducedMotion();
 
   function move(direction: number) {
-    setActiveIndex((current) => (current + direction + images.length) % images.length);
+    setActiveIndex((current) => {
+      const next = (current + direction + images.length) % images.length;
+      onSelect?.(images[next]);
+      return next;
+    });
+  }
+
+  function select(index: number) {
+    setActiveIndex(index);
+    onSelect?.(images[index]);
   }
 
   function onKeyDown(event: React.KeyboardEvent) {
@@ -42,7 +52,7 @@ export default function ProductGallery({ product }: ProductGalleryProps) {
             aria-label={`Show image ${index + 1}: ${image.alt}`}
             aria-pressed={activeIndex === index}
             className={`relative aspect-[3/4] overflow-hidden bg-brand-beige border ${activeIndex === index ? "border-brand-black" : "border-transparent"}`}
-            onClick={() => setActiveIndex(index)}
+            onClick={() => select(index)}
           >
             <Image src={image.src} alt="" fill sizes="84px" className="object-cover" />
           </button>
@@ -92,7 +102,7 @@ export default function ProductGallery({ product }: ProductGalleryProps) {
         </button>
         <div className="absolute bottom-4 left-1/2 flex -translate-x-1/2 gap-1.5 lg:hidden">
           {images.map((image, index) => (
-            <button key={image.src} type="button" aria-label={`Show image ${index + 1}`} aria-current={activeIndex === index} className={`h-1.5 rounded-full ${activeIndex === index ? "w-5 bg-brand-black" : "w-1.5 bg-brand-black/35"}`} onClick={() => setActiveIndex(index)} />
+            <button key={image.src} type="button" aria-label={`Show image ${index + 1}`} aria-current={activeIndex === index} className={`h-1.5 rounded-full ${activeIndex === index ? "w-5 bg-brand-black" : "w-1.5 bg-brand-black/35"}`} onClick={() => select(index)} />
           ))}
         </div>
       </div>

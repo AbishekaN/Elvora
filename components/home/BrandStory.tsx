@@ -41,7 +41,7 @@ export default function BrandStory() {
             after season.
           </p>
           <Link
-            href="#collections"
+            href="/about"
             className="mt-7 inline-flex min-h-11 items-center gap-4 border-b border-brand-black/60 font-sans text-[9px] uppercase tracking-[0.17em] transition-colors hover:border-brand-black sm:mt-9"
           >
             Discover our approach

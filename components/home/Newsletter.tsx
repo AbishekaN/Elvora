@@ -5,14 +5,32 @@ import { useState, type FormEvent } from "react";
 
 export default function Newsletter() {
   const [status, setStatus] = useState("");
+  const [loading, setLoading] = useState(false);
 
-  function handleSubmit(event: FormEvent<HTMLFormElement>) {
+  async function handleSubmit(event: FormEvent<HTMLFormElement>) {
     event.preventDefault();
     const formData = new FormData(event.currentTarget);
     const email = formData.get("email");
-    if (typeof email !== "string" || !email.trim()) return;
-    setStatus("Thank you. This demo form does not send or store your email.");
-    event.currentTarget.reset();
+    const consent = formData.get("consent");
+    if (typeof email !== "string" || !email.trim() || !consent) {
+      setStatus("Enter an email address and provide consent.");
+      return;
+    }
+    setLoading(true);
+    setStatus("");
+    try {
+      const response = await fetch("/api/newsletter", {
+        method: "POST",
+        headers: { "content-type": "application/json" },
+        body: JSON.stringify({ email, consent: true }),
+      });
+      const result = (await response.json()) as { message?: string };
+      setStatus(result.message || (response.ok ? "Subscription submitted." : "Unable to submit."));
+    } catch {
+      setStatus("Unable to submit. Please try again later.");
+    } finally {
+      setLoading(false);
+    }
   }
 
   return (
@@ -32,6 +50,7 @@ export default function Newsletter() {
           season ahead.
         </p>
         <form
+          id="newsletter-form"
           className="mx-auto mt-7 flex max-w-lg flex-col gap-3 sm:flex-row sm:gap-0"
           onSubmit={handleSubmit}
         >
@@ -49,17 +68,19 @@ export default function Newsletter() {
           />
           <button
             type="submit"
+            disabled={loading}
             className="inline-flex min-h-12 items-center justify-center gap-3 bg-brand-black px-6 font-sans text-[9px] uppercase tracking-[0.16em] text-brand-white transition-colors hover:bg-brand-black/85 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand-black"
           >
-            Sign up
+            {loading ? "Submitting…" : "Sign up"}
             <ArrowRight aria-hidden="true" size={15} strokeWidth={1.4} />
           </button>
         </form>
+        <label className="mt-4 inline-flex items-center gap-2 font-sans text-[10px] text-brand-black/60">
+          <input name="consent" type="checkbox" required form="newsletter-form" />
+          I consent to ELVORA contact me about news and collections.
+        </label>
         <p aria-live="polite" className="mt-3 min-h-5 font-sans text-xs text-brand-black/65">
           {status}
-        </p>
-        <p className="font-sans text-[10px] text-brand-black/45">
-          Demo only — no marketing emails will be sent.
         </p>
       </div>
     </section>

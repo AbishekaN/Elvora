@@ -6,7 +6,6 @@ import { AnimatePresence, motion, useAnimationControls, useReducedMotion } from 
 import { ArrowDown, ArrowLeft, ArrowRight, Pause, Play } from "lucide-react";
 import { useEffect, useRef, useState } from "react";
 import { heroSlides } from "@/data/heroSlides";
-import { useShop } from "@/components/layout/ShopProvider";
 
 const AUTOPLAY_MS = 7000;
 
@@ -17,7 +16,6 @@ export default function Hero() {
   const touchStartX = useRef<number | null>(null);
   const progressControls = useAnimationControls();
   const prefersReducedMotion = useReducedMotion();
-  const { setCategoryFilter, setSearchQuery } = useShop();
   const slide = heroSlides[activeSlide];
   const isPaused = manuallyPaused || isInteracting || Boolean(prefersReducedMotion);
 
@@ -43,11 +41,6 @@ export default function Hero() {
       (current) =>
         (current + direction + heroSlides.length) % heroSlides.length,
     );
-  }
-
-  function goToCollection() {
-    setCategoryFilter(slide.category);
-    setSearchQuery("");
   }
 
   function handleTouchStart(event: React.TouchEvent<HTMLElement>) {
@@ -133,9 +126,14 @@ export default function Hero() {
               {slide.subtitle}
             </p>
             <Link
-              href="#new-arrivals"
+              href={
+                slide.category === "Women"
+                  ? "/women"
+                  : slide.category === "Men"
+                    ? "/men"
+                    : "/new-arrivals"
+              }
               className="mt-7 inline-flex min-h-12 items-center justify-between gap-8 border border-brand-white/70 px-5 font-sans text-[9px] uppercase tracking-[0.17em] transition-colors hover:bg-brand-white hover:text-brand-black focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-brand-white sm:mt-9 sm:text-[10px]"
-              onClick={goToCollection}
             >
               {slide.buttonLabel}
               <ArrowRight aria-hidden="true" size={15} strokeWidth={1.4} />
@@ -204,7 +202,7 @@ export default function Hero() {
       </div>
 
       <Link
-        href="#collections"
+        href="/#collections"
         aria-label="Scroll to collections"
         className="absolute right-1/2 top-[82%] z-10 hidden translate-x-1/2 items-center gap-2 font-sans text-[9px] uppercase tracking-[0.18em] text-brand-white/80 lg:flex"
       >

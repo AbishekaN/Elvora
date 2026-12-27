@@ -25,6 +25,7 @@ export const products: Product[] = [
       "A considered cold-weather layer with a softly defined shoulder and clean, enveloping lines.",
     stock: 6,
     reference: "EL-WC-001",
+    isNewArrival: true,
     details: ["Relaxed tailored silhouette", "Concealed front fastening", "Front welt pockets"],
     materials: ["Outer: 80% recycled wool, 20% recycled nylon", "Lining: 100% viscose"],
   },
@@ -51,6 +52,7 @@ export const products: Product[] = [
       "A fine-gauge merino layer designed for easy dressing and thoughtful layering.",
     stock: 12,
     reference: "EL-MK-002",
+    isNewArrival: true,
     details: ["Fine rib trim", "Relaxed fit", "Long sleeves"],
     materials: ["100% traceable merino wool", "Hand wash or specialist clean"],
   },
@@ -77,6 +79,7 @@ export const products: Product[] = [
       "A fluid, high-rise trouser with a long line and just enough structure for everyday wear.",
     stock: 8,
     reference: "EL-WT-003",
+    isNewArrival: true,
   },
   {
     id: "leather-tote",
@@ -101,6 +104,7 @@ export const products: Product[] = [
       "A clean-lined carryall with room for the pieces that make up your everyday.",
     stock: 5,
     reference: "EL-LT-004",
+    isNewArrival: true,
   },
   {
     id: "wool-blazer",
@@ -125,6 +129,7 @@ export const products: Product[] = [
       "A softly tailored wool layer that brings quiet structure to workdays and weekends.",
     stock: 4,
     reference: "EL-WB-005",
+    isNewArrival: false,
   },
   {
     id: "cotton-shirt",
@@ -149,6 +154,7 @@ export const products: Product[] = [
       "An easy cotton staple with a considered collar and a naturally relaxed fit.",
     stock: 15,
     reference: "EL-CS-006",
+    isNewArrival: true,
   },
   {
     id: "relaxed-trouser",
@@ -173,6 +179,7 @@ export const products: Product[] = [
       "A versatile wool trouser with a relaxed leg and a precise, comfortable waist.",
     stock: 9,
     reference: "EL-RT-007",
+    isNewArrival: false,
   },
   {
     id: "leather-belt",
@@ -197,5 +204,6 @@ export const products: Product[] = [
       "A quietly finished leather essential with a simple buckle and enduring proportions.",
     stock: 18,
     reference: "EL-LB-008",
+    isNewArrival: false,
   },
 ];

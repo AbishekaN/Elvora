@@ -3,6 +3,7 @@
 import { AnimatePresence, motion, useReducedMotion } from "motion/react";
 import { Pause, Play } from "lucide-react";
 import { useEffect, useState } from "react";
+import Link from "next/link";
 
 const messages = [
   "Complimentary shipping on orders over 799 SEK",
@@ -41,7 +42,13 @@ export default function AnnouncementBar() {
             exit={prefersReducedMotion ? undefined : { opacity: 0, y: -8 }}
             transition={{ duration: 0.28, ease: "easeOut" }}
           >
-            {messages[activeMessage]}
+            {activeMessage === 1 ? (
+              <Link href="/new-arrivals" className="underline underline-offset-4">
+                {messages[activeMessage]}
+              </Link>
+            ) : (
+              messages[activeMessage]
+            )}
           </motion.p>
         </AnimatePresence>
       </div>

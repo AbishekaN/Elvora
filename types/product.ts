@@ -29,6 +29,7 @@ export interface Product {
   reference: string;
   details?: string[];
   materials?: string[];
+  isNewArrival?: boolean;
 }
 
 export interface CartLine {
@@ -36,6 +37,7 @@ export interface CartLine {
   size: string;
   color: string;
   quantity: number;
+  imageSrc?: string;
 }
 
 export type StorePanel = "cart" | "search" | "wishlist" | null;

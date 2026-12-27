@@ -2,8 +2,7 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { products } from "@/data/products";
-import ProductGallery from "@/components/products/ProductGallery";
-import ProductInfo from "@/components/products/ProductInfo";
+import ProductDetailLayout from "@/components/products/ProductDetailLayout";
 import RelatedProducts from "@/components/products/RelatedProducts";
 
 function findProduct(slug: string) {
@@ -49,12 +48,7 @@ export default async function ProductPage({
           <li aria-current="page" className="truncate text-brand-black">{product.name}</li>
         </ol>
       </nav>
-      <div className="grid gap-8 px-5 pb-16 sm:px-8 lg:grid-cols-[60%_40%] lg:gap-12 lg:px-12 lg:pb-24">
-        <ProductGallery product={product} />
-        <div className="min-w-0 px-0 sm:px-4 lg:px-8">
-          <ProductInfo product={product} />
-        </div>
-      </div>
+      <ProductDetailLayout product={product} />
       <RelatedProducts product={product} />
     </main>
   );

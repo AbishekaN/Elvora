@@ -3,8 +3,6 @@
 import { ArrowRight, X } from "lucide-react";
 import Link from "next/link";
 import AccessibleDialog from "@/components/ui/AccessibleDialog";
-import { useShop } from "@/components/layout/ShopProvider";
-import type { ProductCategoryFilter } from "@/types/product";
 
 interface MobileMenuProps {
   open: boolean;
@@ -14,17 +12,14 @@ interface MobileMenuProps {
 const links: Array<{
   label: string;
   href: string;
-  category?: ProductCategoryFilter;
 }> = [
-  { label: "Women", href: "#new-arrivals", category: "Women" },
-  { label: "Men", href: "#new-arrivals", category: "Men" },
-  { label: "New Arrivals", href: "#new-arrivals", category: "All" },
-  { label: "Collections", href: "#collections" },
+  { label: "Women", href: "/women" },
+  { label: "Men", href: "/men" },
+  { label: "New Arrivals", href: "/new-arrivals" },
+  { label: "Collections", href: "/collections" },
 ];
 
 export default function MobileMenu({ open, onClose }: MobileMenuProps) {
-  const { setCategoryFilter, setSearchQuery } = useShop();
-
   return (
     <AccessibleDialog
       open={open}
@@ -54,13 +49,7 @@ export default function MobileMenu({ open, onClose }: MobileMenuProps) {
               <Link
                 href={link.href}
                 className="flex min-h-16 items-center justify-between font-heading text-3xl tracking-wide"
-                onClick={() => {
-                  if (link.category) {
-                    setCategoryFilter(link.category);
-                    setSearchQuery("");
-                  }
-                  onClose();
-                }}
+                onClick={onClose}
               >
                 {link.label}
                 <ArrowRight

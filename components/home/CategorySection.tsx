@@ -4,7 +4,6 @@ import Image from "next/image";
 import Link from "next/link";
 import { ArrowUpRight } from "lucide-react";
 import { motion, useReducedMotion } from "motion/react";
-import { useShop } from "@/components/layout/ShopProvider";
 
 const collections = [
   {
@@ -22,7 +21,6 @@ const collections = [
 ] as const;
 
 export default function CategorySection() {
-  const { setCategoryFilter, setSearchQuery } = useShop();
   const prefersReducedMotion = useReducedMotion();
 
   return (
@@ -75,12 +73,8 @@ export default function CategorySection() {
                     {collection.name}
                   </h3>
                   <Link
-                    href="#new-arrivals"
+                    href={collection.name === "Women" ? "/women" : "/men"}
                     className="group/link mt-5 inline-flex min-h-11 items-center gap-3 font-sans text-[9px] uppercase tracking-[0.17em] after:h-px after:w-0 after:bg-current after:transition-all after:duration-300 hover:after:w-8 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-brand-white"
-                    onClick={() => {
-                      setCategoryFilter(collection.name);
-                      setSearchQuery("");
-                    }}
                   >
                     Shop {collection.name}
                     <ArrowUpRight aria-hidden="true" size={14} strokeWidth={1.4} />
